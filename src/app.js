@@ -20,6 +20,7 @@ const geminiRoutes = require('./routes/geminiRoutes')
 const openaiGeminiRoutes = require('./routes/openaiGeminiRoutes')
 const openaiClaudeRoutes = require('./routes/openaiClaudeRoutes')
 const openaiRoutes = require('./routes/openaiRoutes')
+const anthropicRoutes = require('./routes/anthropicRoutes')
 
 // Import middleware
 const {
@@ -228,6 +229,7 @@ class Application {
       // 🛣️ 路由
       this.app.use('/api', apiRoutes)
       this.app.use('/claude', apiRoutes) // /claude 路由别名，与 /api 功能相同
+      this.app.use('/anthropic', anthropicRoutes) // Anthropic 官方 API 格式支持 /anthropic/v1/messages
       this.app.use('/admin', adminRoutes)
       // 使用 web 路由（包含 auth 和页面重定向）
       this.app.use('/web', webRoutes)
@@ -432,6 +434,9 @@ class Application {
         )
         logger.info(
           `🔗 API endpoint: http://${config.server.host}:${config.server.port}/api/v1/messages`
+        )
+        logger.info(
+          `🔗 Anthropic API: http://${config.server.host}:${config.server.port}/anthropic/v1/messages`
         )
         logger.info(`⚙️  Admin API: http://${config.server.host}:${config.server.port}/admin`)
         logger.info(`🏥 Health check: http://${config.server.host}:${config.server.port}/health`)
